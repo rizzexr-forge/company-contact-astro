@@ -1,0 +1,38 @@
+{
+  "order": 3,
+  "name": "Jonathan Forrester",
+  "role": "Partner",
+  "photo": "/assets/images/jonathan.png",
+  "bio": "Jonathan Forrester has over 20 years of leadership experience in the energy industry managing complex development platforms and driving large transactions. A seasoned professional with deep segment expertise, Jon has spent the last several years help clients take advantage of explosive data center and industrial growth through architecting commercial strategy, utility engagement and project execution plans.",
+  "career": [
+    {
+      "title": "CEO",
+      "company": "Four Post Renewables"
+    },
+    {
+      "title": "VP",
+      "company": "Pattern Energy"
+    },
+    {
+      "title": "Business Development Lead",
+      "company": "Google"
+    },
+    {
+      "title": "VP",
+      "company": "Brightsource Energy"
+    },
+    {
+      "title": "Principal",
+      "company": "Pacific Gas and Electric Company"
+    }
+  ],
+  "education": [
+    "BA, University of California San Diego",
+    "MBA and MS, University of Michigan"
+  ],
+  "linkedin": "https://www.linkedin.com/",
+  "pages": [
+    "electricity"
+  ],
+  "email": "info@marvelpowergroup.com"
+}

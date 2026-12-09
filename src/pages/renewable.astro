@@ -1,0 +1,406 @@
+---
+import Base from '../layouts/Base.astro';
+import { PAGES } from '../lib/site';
+import ContactForm from '../components/ContactForm.astro';
+import TeamCard from '../components/TeamCard.astro';
+import Faq from '../components/Faq.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+const team = (await getCollection('team'))
+  .filter((p) => p.data.pages.includes('renewable'))
+  .sort((a, b) => a.data.order - b.data.order);
+const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
+---
+<Base title={PAGES.renewable.title} description={PAGES.renewable.description} scripts team={team.map((p) => p.data)} faq={faq}>
+  <header class="header">
+
+          <a href="/" class="header__back">
+              <img src="/assets/icons/arrow-back.svg" alt="Back to home">
+          </a>
+
+          <div class="container d-flex justify-content-center justify-content-lg-between align-items-center">
+              <a href="#hero">
+                  <img src="/assets/icons/logo-mobile.svg" alt="Marvel Power Group" class="header__logo">
+              </a>
+
+              <nav class="header__nav d-none d-lg-flex gap-lg-4">
+                  <a href="#mission">Mission</a>
+                  <a href="#services">Services</a>
+                  <a href="#management">Management</a>
+                  <a href="#expertise">Expertise</a>
+                  <a href="#powerplay">The ReFueler</a>
+                  <a href="#contact">Contact</a>
+              </nav>
+
+          </div>
+
+
+          <button type="button" class="header__burger d-lg-none" aria-label="Open menu">
+          <img src="/assets/icons/burger.svg" alt="">
+      </button>
+
+      </header>
+
+
+
+
+
+
+
+      <div class="menu d-lg-none">
+      <div class="menu__top">
+          <a href="/" class="menu__back">
+              <img src="/assets/icons/arrow-back.svg" alt="Back to home">
+          </a>
+
+          <img src="/assets/icons/logo-mobile-white.svg" alt="Marvel Power Group" class="menu__logo">
+
+          <button type="button" class="menu__close" aria-label="Close menu">
+              <img src="/assets/icons/close.svg" alt="">
+          </button>
+      </div>
+
+      <nav class="menu__nav">
+          <a href="#mission">Mission</a>
+          <a href="#services">Services</a>
+          <a href="#management">Management</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#powerplay">The ReFueler</a>
+          <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="hero__button">
+          CONTACT US
+          <img src="/assets/icons/flame.svg" alt="">
+      </a>
+  </div>
+
+
+
+
+
+
+      <main>
+
+          <section class="hero hero--renewable" id="hero">
+              <img src="/assets/icons/logo-white.svg" alt="" class="hero__logo">
+
+              <h1>RNG</h1>
+
+              <p class="hero__text">
+                  <span class="d-none d-lg-inline">
+                      Marvel is a boutique, energy-focused transaction broker and commercial advisor. We provide<br>
+                      expert services to clients in transportation, power and gas operations, waste management,<br>
+                      industrial processing, trading and logistics.
+                  </span>
+                  <span class="d-lg-none">
+
+
+                      Marvel is a boutique, energy-focused<br>
+                      transaction broker and commercial<br>
+                      advisor. We provide expert services<br>
+                      to clients in transportation, power and<br>
+                      gas operations, waste management,<br>
+                      industrial processing, trading and<br>
+                      logistics.
+                  </span>
+
+              </p>
+
+              <a href="#contact" class="hero__button">
+                  CONTACT US
+                  <img src="/assets/icons/flame.svg" alt="">
+              </a>
+
+              <span class="hero__scroll">Scroll for more</span>
+          </section>
+
+          <section class="mission section" id="mission">
+              <div class="container">
+                  <h2 class="section__title">Mission</h2>
+
+                  <div class="row g-4">
+                      <div class="col-12 col-lg-6">
+                          <img src="/assets/images/night-city.png" alt="City skyscrapers" class="img-fluid w-100 mission__image">
+                      </div>
+
+                      <div class="col-12 col-lg-6 mission__text">
+                          <p>We believe resilience and reliability are the key pillars of our energy future. As such, our work is dedicated to driving practical solutions that bolster energy security and economic and societal value.</p>
+                          <p><strong>Marvel Power Group structures large-scale commodity transactions with a dedicated focus on renewable natural gas (RNG), renewable thermal credits (RTCs) and other environmental and efficiency attributes for companies committed to market-driven, sustainable outcomes.</strong></p>
+                          <p>Our principals are experienced practitioners who have run companies, originated and closed complex deals, advocated and negotiated favorable policy and advanced technological innovation. With nearly four decades of commercial experience in energy, our customers chose us, every time, for our unparalleled industry knowledge, market acumen, professionalism and commitment to their prosperity.</p>
+                      </div>
+                  </div>
+
+                  <div class="row g-4 justify-content-center text-center mission__stats">
+                      <div class="col-6 col-lg">
+                          <img src="/assets/icons/stat-2.svg" alt="">
+                          <h3>$3B</h3>
+                          <p>in closed RNG transactions<br>since 2021</p>
+                      </div>
+                      <div class="col-6 col-lg">
+                          <img src="/assets/icons/stat-1.svg" alt="">
+                          <h3>$6B</h3>
+                          <p>in cumulative renewable<br>energy and gas closings</p>
+                      </div>
+                      <div class="col-6 col-lg">
+                          <img src="/assets/icons/stat-3.svg" alt="">
+                          <h3>10+</h3>
+                          <p>North American<br>utility clients</p>
+                      </div>
+                      <div class="col-6 col-lg">
+                          <img src="/assets/icons/stat-4.svg" alt="">
+                          <h3>40 Yrs</h3>
+                          <p>of collective industry<br>experience</p>
+                      </div>
+                      <div class="col-6 col-lg">
+                          <img src="/assets/icons/stat-5.svg" alt="">
+                          <h3>100%</h3>
+                          <p>independent and unbiased<br>advice</p>
+                      </div>
+                  </div>
+              </div>
+          </section>
+
+          <section class="services section" id="services">
+      <div class="container">
+
+          <h2 class="section__title">Services</h2>
+
+          <p class="services__intro">
+              <strong>Our clients are keenly focused on reliable, existing low-carbon solutions.</strong>
+              Their mandates are complex: balance project needs with customer demands, regulatory frameworks, lofty investment targets and developmental complexities. Layer on market volatility and regulatory risk and the scope becomes less manageable in-house. This is where Marvel comes in. We understand the task and bring deep expertise to addressing these challenges.
+          </p>
+
+          <div class="row g-4">
+              <div class="col-12 col-lg-4">
+                  <h3>Offtake<br>Brokerage</h3>
+                  <ul class="services__list">
+                      <li>Renewable natural gas (RNG) offtakes</li>
+                      <li>RIN, RTC, REC, ISCC &amp; LCFS placement</li>
+                      <li>Renewable PPA origination</li>
+                      <li>Contract negotiations and structuring</li>
+                  </ul>
+              </div>
+
+              <div class="col-12 col-lg-4">
+                  <h3>Commercial<br>Advisory</h3>
+                  <ul class="services__list">
+                      <li>Market intel for deal planning</li>
+                      <li>Risk management</li>
+                      <li>Revenue strategy</li>
+                      <li>Regulatory surveillance</li>
+                  </ul>
+              </div>
+
+              <div class="col-12 col-lg-4">
+                  <h3>Investment<br>Diligence</h3>
+                  <ul class="services__list">
+                      <li>M&amp;A diligence support</li>
+                      <li>Business model validation</li>
+                      <li>Assumption stress-testing</li>
+                      <li>Marketing and partnership structuring</li>
+                  </ul>
+              </div>
+          </div>
+
+          <p class="services__summary">
+              To date, Marvel has represented nearly <strong>80% of all participants</strong> in the North American RNG term market. From small developers to giant utilities – all come to Marvel for unrivaled brokerage and advisory expertise.
+          </p>
+
+      </div>
+  </section>
+
+          <section class="management section" id="management">
+              <div class="container">
+
+                  <h2 class="section__title">Management</h2>
+
+                  {team.map((p) => <TeamCard person={p.data} />)}
+
+
+              </div>
+          </section>
+
+          <section class="expertise section" id="expertise">
+      <div class="container">
+
+          <h2 class="section__title">Expertise</h2>
+
+          <div class="row g-4">
+              <div class="col-12 col-lg-5">
+                  <p class="expertise__lead">Marvel is a premier broker of term offtake transactions and a sought-after commercial advisor in energy and biofuels markets.</p>
+              </div>
+              <div class="col-12 col-lg-7">
+                  <p>We support the full breadth of our clients’ commercial agendas related to buying and selling renewable fuels and transacting physical and financial environmental products.</p>
+                  <p>Working with Marvel gives our clients a distinct financial and reputational advantage. Through the years, Marvel has proven it can achieve a better combination of economics and terms than clients can attain themselves.</p>
+              </div>
+          </div>
+
+          <h3 class="expertise__subtitle">Our value lies in being able to:</h3>
+
+          <div class="row g-3">
+              <div class="col-12 col-lg-4">
+                  <div class="value-card h-100">
+                      <span class="value-card__number">01</span>
+                      <p>Cast a <strong>wide net</strong> and access the broadest set of market participants</p>
+                  </div>
+              </div>
+
+              <div class="col-12 col-lg-4">
+                  <div class="value-card h-100">
+                      <span class="value-card__number">02</span>
+                      <p>Drive <strong>healthy competitive tension</strong> to secure best-in-market deals</p>
+                  </div>
+              </div>
+
+              <div class="col-12 col-lg-4">
+                  <div class="value-card h-100">
+                      <span class="value-card__number">03</span>
+                      <p>Leverage deep experience accumulated through <strong>repeat transactions</strong></p>
+                  </div>
+              </div>
+
+              <div class="col-12 col-lg-4">
+                  <div class="value-card h-100">
+                      <span class="value-card__number">04</span>
+                      <p>Know, in real time, <strong>who is looking</strong> to sell, invest, divest or procure</p>
+                  </div>
+              </div>
+
+              <div class="col-12 col-lg-4">
+                  <div class="value-card h-100">
+                      <span class="value-card__number">05</span>
+                      <p>Leverage our market-maker position to <strong>disseminate actionable knowledge</strong></p>
+                  </div>
+              </div>
+
+              <div class="col-12 col-lg-4">
+                  <div class="value-card h-100">
+                      <span class="value-card__number">06</span>
+                      <p>Be <strong>available and immediately responsive</strong> to our clients</p>
+                  </div>
+              </div>
+          </div>
+
+          <hr>
+
+          <p class="expertise__summary">Whether we run a structured, CFO-approved tender process or connect well-fitting counterparties bilaterally, our clients can be assured they locked in the <strong>best available in-market deal</strong> each and every time.</p>
+
+      </div>
+  </section>
+
+          <section class="powerplay section" id="powerplay">
+              <div class="container">
+
+                  <h2 class="section__title">The ReFueler</h2>
+
+                  <div class="row g-4 g-lg-4 g-lg-4 g-lg-4 g-lg-4 g-lg-5">
+
+                      <div class="col-12 col-lg-4 g-lg-4 g-lg-4 g-lg-4 g-lg-4 g-lg-5 order-2 order-lg-1">
+                          <p class="powerplay__text">To download our latest PowerPlay, please fill out the following intake form</p>
+
+                          <form class="powerplay__form">
+                              <div class="row g-3">
+
+
+
+                                  <div class="col-12 col-lg-6">
+                                      <input type="text" name="firstName" class="form-control" placeholder="FIRST NAME *" aria-label="First name" required>
+                                  </div>
+                                  <div class="col-12 col-lg-6">
+                                      <input type="text" name="lastName" class="form-control" placeholder="LAST NAME *" aria-label="Last name" required>
+                                  </div>
+                                  <div class="col-12">
+                                      <input type="text" name="companyName" class="form-control" placeholder="COMPANY NAME *" aria-label="Company name" required>
+                                  </div>
+                                  <div class="col-12">
+                                      <input type="text" name="title" class="form-control" placeholder="TITLE *" aria-label="Title" required>
+                                  </div>
+                                  <div class="col-12">
+                                      <input type="email" name="email" class="form-control" placeholder="EMAIL *" aria-label="Email" required>
+                                  </div>
+                                  <div class="col-12">
+                                      <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 123-4567" aria-label="Phone" required>
+                                  </div>
+
+
+
+
+                                  <div class="col-12">
+                                      <div class="form-check">
+                                          <input type="checkbox" name="subscribe" class="form-check-input" id="subscribe">
+                                          <label class="form-check-label" for="subscribe">Get on our weekly distribution list</label>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-12">
+                                      <button type="submit" class="powerplay__button">
+                                          DOWNLOAD THE REFUELER PDF
+                                          <img src="/assets/icons/flame-yellow.svg" alt="">
+                                      </button>
+                                  </div>
+
+                              </div>
+                          </form>
+                      </div>
+
+                      <div class="col-12 col-lg-4 g-lg-4 g-lg-4 g-lg-4 g-lg-4 g-lg-5 offset-lg-2 order-1 order-lg-2">
+                          <img src="/assets/images/powerplay-cover2.png" alt="The ReFueler report cover" class="img-fluid w-100">
+                      </div>
+
+                  </div>
+              </div>
+          </section>
+
+          <Faq items={faq} />
+
+        <section class="contact section" id="contact">
+              <div class="container">
+                  <div class="row g-4">
+
+                      <div class="col-12 col-lg-6">
+                          <h2 class="section__title">Contact</h2>
+                      </div>
+
+                      <div class="col-12 col-lg-6">
+                          <p class="contact__text">We love hearing from you.<br>Please send your notes and inquiries to</p>
+                          <a href="mailto:info@marvelpowergroup.com" class="contact__email">info@marvelpowergroup.com</a>
+                          <ContactForm />
+                      </div>
+
+                  </div>
+              </div>
+          </section>
+
+      </main>
+      <nav class="side-nav d-none d-xxl-flex" aria-label="Section navigation">
+      <a href="#hero">
+          <span class="side-nav__number">01</span>
+          <span class="side-nav__name">Electricity</span>
+      </a>
+      <a href="#mission">
+          <span class="side-nav__number">02</span>
+          <span class="side-nav__name">Mission</span>
+      </a>
+      <a href="#services">
+          <span class="side-nav__number">03</span>
+          <span class="side-nav__name">Services</span>
+      </a>
+      <a href="#management">
+          <span class="side-nav__number">04</span>
+          <span class="side-nav__name">Management</span>
+      </a>
+      <a href="#expertise">
+          <span class="side-nav__number">05</span>
+          <span class="side-nav__name">Expertise</span>
+      </a>
+      <a href="#powerplay">
+          <span class="side-nav__number">06</span>
+          <span class="side-nav__name">ThePowerPlay</span>
+      </a>
+      <a href="#contact">
+          <span class="side-nav__number">07</span>
+          <span class="side-nav__name">Contact</span>
+      </a>
+  </nav>
+</Base>

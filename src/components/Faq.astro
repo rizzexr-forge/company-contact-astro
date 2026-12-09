@@ -1,0 +1,19 @@
+---
+// Секция FAQ. Раскрывающиеся блоки на стандартных <details>, JS не нужен.
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="faq section" id="faq">
+    <div class="container">
+      <h2 class="section__title">FAQ</h2>
+      <div class="faq__list">
+        {items.map((item) => (
+          <details class="faq__item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

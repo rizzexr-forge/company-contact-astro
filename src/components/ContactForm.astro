@@ -1,0 +1,71 @@
+---
+// Разметка формы 1 в 1 как в WordPress-блоке (blocks/contact-form/render.php).
+// Отправка идёт на /api/contact (src/pages/api/contact.ts).
+---
+<form
+  class="cc-form"
+  data-url="/api/contact"
+  data-sending="Sending..."
+  data-sent="Sent!"
+  data-error="Network error"
+  data-failed="Mail was not sent"
+>
+  <p>
+    <label>First Name<br /><input type="text" name="first_name" required /></label>
+  </p>
+  <p>
+    <label>Last Name<br /><input type="text" name="last_name" required /></label>
+  </p>
+  <p>
+    <label>Subject<br /><input type="text" name="subject" required /></label>
+  </p>
+  <p>
+    <label>E-mail<br /><input type="email" name="email" required /></label>
+  </p>
+
+  <p>Message</p>
+  <p>
+    <button type="button" data-cmd="bold"><b>B</b></button>
+    <button type="button" data-cmd="italic"><i>I</i></button>
+  </p>
+  <div class="cc-message" contenteditable="true" style="border:1px solid #999;min-height:100px;padding:8px"></div>
+
+  <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" />
+  <input type="hidden" name="ts" value="0" />
+
+  <p><button type="submit">Send</button></p>
+</form>
+
+<script is:inline>
+  document.querySelectorAll('.cc-form').forEach(function (form) {
+    // Время открытия страницы: сервер отклоняет слишком быстрые отправки (боты)
+    form.elements['ts'].value = Date.now();
+    const status = document.createElement('p');
+    form.appendChild(status);
+
+    form.querySelectorAll('[data-cmd]').forEach(function (button) {
+      button.addEventListener('mousedown', function (event) {
+        event.preventDefault();
+        document.execCommand(button.dataset.cmd);
+      });
+    });
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      data.message = form.querySelector('.cc-message').innerHTML;
+      status.textContent = form.dataset.sending;
+      try {
+        const response = await fetch(form.dataset.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        status.textContent = result.success ? form.dataset.sent : result.message || form.dataset.failed;
+      } catch (error) {
+        status.textContent = form.dataset.error;
+      }
+    });
+  });
+</script>

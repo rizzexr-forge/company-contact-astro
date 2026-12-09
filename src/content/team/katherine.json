@@ -1,0 +1,40 @@
+{
+  "order": 1,
+  "name": "Katherine Ryzhaya",
+  "role": "Partner",
+  "photo": "/assets/images/katherine.png",
+  "bio": "Katherine Ryzhaya is a seasoned energy executive and serial entrepreneur with more than two decades of experience building infrastructure businesses and closing high-value, multi-party energy deals. Her career spans finance, utilities, grid-edge technology and commodity trading, giving her deep insight into commercial, regulatory, and operational levers that drive project success.",
+  "career": [
+    {
+      "title": "CEO, Renovar",
+      "company": "Shell Digital Ventures"
+    },
+    {
+      "title": "CCO",
+      "company": "Lightsource bp"
+    },
+    {
+      "title": "Co-Founder and CCO",
+      "company": "AMS",
+      "note": "(acquired by Fluence, NASDAQ: FLNC)"
+    },
+    {
+      "title": "VP and Director",
+      "company": "Evolution Markets"
+    },
+    {
+      "title": "Principal",
+      "company": "Pacific Gas and Electric Company"
+    }
+  ],
+  "education": [
+    "BS, Finance, University of San Francisco",
+    "MBA, Finance, Duke University"
+  ],
+  "linkedin": "https://www.linkedin.com/",
+  "pages": [
+    "electricity",
+    "renewable"
+  ],
+  "email": "info@marvelpowergroup.com"
+}

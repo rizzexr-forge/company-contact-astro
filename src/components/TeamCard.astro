@@ -1,0 +1,38 @@
+---
+// Карточка одного человека. Разметка и классы те же, что были в HTML, поэтому стили не меняются.
+const { person } = Astro.props;
+const firstName = person.name.split(' ')[0];
+---
+<article class="team-card">
+  <img src={person.photo} alt={person.name} class="team-card__photo" />
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="team-card__head">
+        <span class="team-card__meet">Meet {firstName} →</span>
+        <h3>{person.name}</h3>
+        <span>{person.role}</span>
+      </div>
+      <p>{person.bio}</p>
+    </div>
+
+    <div class="col-12 col-lg-6 team-card__info">
+      <h4>Career History</h4>
+      <ul class="team-card__list">
+        {person.career.map((c) => (
+          <li>{c.title}, <strong>{c.company}</strong>{c.note && ` ${c.note}`}</li>
+        ))}
+      </ul>
+
+      <h4>Education</h4>
+      <ul class="team-card__list">
+        {person.education.map((e) => <li>{e}</li>)}
+      </ul>
+
+      <div class="d-flex justify-content-end gap-3">
+        <a href={person.linkedin}><img src="/assets/icons/linkedin.svg" alt="LinkedIn" /></a>
+        <a href={`mailto:${person.email}`}><img src="/assets/icons/mail.svg" alt="Email" /></a>
+      </div>
+    </div>
+  </div>
+</article>

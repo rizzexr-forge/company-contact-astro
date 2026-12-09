@@ -1,0 +1,33 @@
+{
+  "order": 2,
+  "name": "Sam Peelle",
+  "role": "Partner",
+  "photo": "/assets/images/sam.png",
+  "bio": "Sam Peelle is an accomplished energy markets practitioner with more than fifteen years of experience structuring large-scale power and gas transactions. His career spans power markets, renewable fuels, analytics and distributed energy solutions, providing him a thorough understanding of the commercial and policy differentiators that enable high value energy and infrastructure deals.",
+  "career": [
+    {
+      "title": "Director",
+      "company": "AMS",
+      "note": "(acquired by Fluence, NASDAQ: FLNC)"
+    },
+    {
+      "title": "Manager",
+      "company": "EnerNOC",
+      "note": "(acquired by Enel, BIT: ENEL)"
+    },
+    {
+      "title": "Regional Manager",
+      "company": "United Technologies Corporation"
+    }
+  ],
+  "education": [
+    "BA, Political Science, University of Pennsylvania",
+    "MBA, Finance, Babson College"
+  ],
+  "linkedin": "https://www.linkedin.com/",
+  "pages": [
+    "electricity",
+    "renewable"
+  ],
+  "email": "info@marvelpowergroup.com"
+}
