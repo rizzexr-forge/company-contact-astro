@@ -86,7 +86,6 @@
 	outline-offset: 2px;
 }
 
-/* Шрифт Sofia Pro Az показывает русскую «я» как «ә». */
 html[lang^="ru"] .cc-form,
 html[lang^="ru"] .cc-form * {
 	font-family: Arial, sans-serif;

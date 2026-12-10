@@ -1,6 +1,6 @@
 # Company Contact (Astro)
 
-Сайт Marvel Power Group на Astro: три страницы (главная, Electricity, Renewable), форма обратной связи с письмом и контактом в HubSpot, оптимизация под поисковики и AI-ассистентов (SEO и GEO). Перенос WordPress-версии
+Сайт Marvel Power Group на Astro: три страницы (главная, Electricity, Renewable), форма обратной связи с письмом и контактом в HubSpot, оптимизация под поисковики и AI-ассистентов (SEO и GEO). Перенос WordPress-версии [company-contact](https://github.com/rizzexr-forge/company-contact).
 
 ## Стек
 
@@ -18,7 +18,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Сайт: http://localhost:4321 (открывать через `localhost`, не через `127.0.0.1`).
+Сайт: http://localhost:4321 (открывайте через `localhost`, не через `127.0.0.1`).
 
 | Команда | Что делает |
 |---|---|

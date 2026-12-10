@@ -1,16 +1,15 @@
 import type { APIRoute } from 'astro';
 
-// Боты ИИ-поисковиков и ассистентов, которым явно разрешён доступ.
 const AI_BOTS = [
-  'OAI-SearchBot',   // поиск ChatGPT
-  'ChatGPT-User',    // ChatGPT открывает страницу по запросу пользователя
-  'GPTBot',          // обучение моделей OpenAI
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'GPTBot',
   'Claude-SearchBot',
   'Claude-User',
-  'ClaudeBot',       // обучение моделей Anthropic
+  'ClaudeBot',
   'PerplexityBot',
   'Perplexity-User',
-  'Google-Extended', // использование контента в Gemini
+  'Google-Extended',
   'Applebot-Extended',
 ];
 

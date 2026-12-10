@@ -1,5 +1,4 @@
 ---
-// Выводит структурированные данные schema.org (для поисковиков и ИИ).
 const { data } = Astro.props;
 ---
 <script type="application/ld+json" set:html={JSON.stringify(data)} />

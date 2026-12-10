@@ -2,7 +2,6 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE, PAGES } from '../lib/site';
 
-// /llms.txt: короткая «визитка» сайта для языковых моделей (формат Markdown).
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
   const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);

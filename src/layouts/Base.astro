@@ -1,16 +1,14 @@
 ---
-// Общий каркас для всех страниц: <head>, SEO-теги, JSON-LD, стили, скрипт меню.
 import JsonLd from '../components/JsonLd.astro';
 import { buildGraph } from '../lib/schema';
 
 interface Props {
   title: string;
   description: string;
-  scripts?: boolean; // true = подключить js/main.js (меню и боковая навигация)
-  team?: any[];      // люди для JSON-LD (необязательно)
-  faq?: { q: string; a: string }[]; // вопросы-ответы для JSON-LD (необязательно)
+  scripts?: boolean;
+  team?: any[];
 }
-const { title, description, scripts = false, team = [], faq = [] } = Astro.props;
+const { title, description, scripts = false, team = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const graph = buildGraph({
   site: Astro.site!,
@@ -18,7 +16,6 @@ const graph = buildGraph({
   title,
   description,
   team,
-  faq,
 });
 ---
 <!doctype html>
@@ -38,7 +35,6 @@ const graph = buildGraph({
 
     <link rel="stylesheet" href="/css/main.css" />
     <link rel="stylesheet" href="/css/form.css" />
-    <link rel="stylesheet" href="/css/faq.css" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary" />
     <JsonLd data={graph} />
   </head>

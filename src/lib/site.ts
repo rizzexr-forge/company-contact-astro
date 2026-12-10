@@ -1,5 +1,3 @@
-// Единое место с данными о сайте. Правите здесь: меняется везде
-// (теги, JSON-LD, llms.txt).
 export const SITE = {
   name: 'Marvel Power Group',
   email: 'info@marvelpowergroup.com',
@@ -10,7 +8,6 @@ export const SITE = {
     'identification and execution services to investors, utilities, power producers and large load users.',
 };
 
-// Три страницы сайта: путь, название и описание для title/description.
 export const PAGES = {
   home: {
     path: '/',

@@ -3,15 +3,13 @@ import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/site';
 import ContactForm from '../components/ContactForm.astro';
 import TeamCard from '../components/TeamCard.astro';
-import Faq from '../components/Faq.astro';
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 
 const team = (await getCollection('team'))
   .filter((p) => p.data.pages.includes('renewable'))
   .sort((a, b) => a.data.order - b.data.order);
-const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
 ---
-<Base title={PAGES.renewable.title} description={PAGES.renewable.description} scripts team={team.map((p) => p.data)} faq={faq}>
+<Base title={PAGES.renewable.title} description={PAGES.renewable.description} scripts team={team.map((p) => p.data)}>
   <header class="header">
 
           <a href="/" class="header__back">
@@ -34,18 +32,11 @@ const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
 
           </div>
 
-
           <button type="button" class="header__burger d-lg-none" aria-label="Open menu">
           <img src="/assets/icons/burger.svg" alt="">
       </button>
 
       </header>
-
-
-
-
-
-
 
       <div class="menu d-lg-none">
       <div class="menu__top">
@@ -75,11 +66,6 @@ const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
       </a>
   </div>
 
-
-
-
-
-
       <main>
 
           <section class="hero hero--renewable" id="hero">
@@ -94,7 +80,6 @@ const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
                       industrial processing, trading and logistics.
                   </span>
                   <span class="d-lg-none">
-
 
                       Marvel is a boutique, energy-focused<br>
                       transaction broker and commercial<br>
@@ -217,7 +202,6 @@ const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
 
                   {team.map((p) => <TeamCard person={p.data} />)}
 
-
               </div>
           </section>
 
@@ -302,8 +286,6 @@ const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
                           <form class="powerplay__form">
                               <div class="row g-3">
 
-
-
                                   <div class="col-12 col-lg-6">
                                       <input type="text" name="firstName" class="form-control" placeholder="FIRST NAME *" aria-label="First name" required>
                                   </div>
@@ -322,9 +304,6 @@ const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
                                   <div class="col-12">
                                       <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 123-4567" aria-label="Phone" required>
                                   </div>
-
-
-
 
                                   <div class="col-12">
                                       <div class="form-check">
@@ -352,9 +331,7 @@ const faq = (await getEntry('faq', 'renewable'))?.data.items ?? [];
               </div>
           </section>
 
-          <Faq items={faq} />
-
-        <section class="contact section" id="contact">
+          <section class="contact section" id="contact">
               <div class="container">
                   <div class="row g-4">
 

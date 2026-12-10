@@ -1,6 +1,4 @@
 ---
-// Разметка формы 1 в 1 как в WordPress-блоке (blocks/contact-form/render.php).
-// Отправка идёт на /api/contact (src/pages/api/contact.ts).
 ---
 <form
   class="cc-form"
@@ -38,7 +36,6 @@
 
 <script is:inline>
   document.querySelectorAll('.cc-form').forEach(function (form) {
-    // Время открытия страницы: сервер отклоняет слишком быстрые отправки (боты)
     form.elements['ts'].value = Date.now();
     const status = document.createElement('p');
     form.appendChild(status);

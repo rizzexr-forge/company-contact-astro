@@ -2,17 +2,14 @@ import type { APIRoute } from 'astro';
 import { RESEND_API_KEY, MAIL_TO, MAIL_FROM, HUBSPOT_TOKEN } from 'astro:env/server';
 import { validate, rateLimit, buildEmailHtml, type Submission } from '../../lib/contact';
 
-// Этот файл выполняется на сервере при каждом запросе (а не при сборке сайта).
 export const prerender = false;
 
 const json = (body: object, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
-// Структурированный лог. На Vercel виден в разделе Logs проекта.
 const log = (event: string, extra: Record<string, unknown> = {}) =>
   console.log(JSON.stringify({ time: new Date().toISOString(), event, ...extra }));
 
-// Письмо через Resend (обычный HTTP-запрос, без SDK)
 async function sendMail(d: Submission): Promise<boolean> {
   if (!RESEND_API_KEY || !MAIL_TO) return false;
   try {
@@ -34,7 +31,6 @@ async function sendMail(d: Submission): Promise<boolean> {
   }
 }
 
-// Контакт в HubSpot (CRM API v3). Возвращает id контакта или причину ошибки.
 async function createHubspotContact(d: Submission): Promise<{ id?: string; error?: string }> {
   if (!HUBSPOT_TOKEN) return { error: 'no_token' };
   try {
@@ -55,15 +51,14 @@ async function createHubspotContact(d: Submission): Promise<{ id?: string; error
   }
 }
 
-export const POST: APIRoute = async ({ request, clientAddress }) => {
-  // 1. Защита от CSRF: запрос должен прийти с нашего же сайта
+export const POST: APIRoute = async ({ request, clientAddress, site }) => {
   const origin = request.headers.get('origin');
-  if (!origin || origin !== new URL(request.url).origin) {
+  const allowed = [new URL(request.url).origin, site?.origin];
+  if (!origin || !allowed.includes(origin)) {
     log('rejected', { reason: 'bad_origin' });
     return json({ success: false, message: 'Forbidden' }, 403);
   }
 
-  // 2. Разбор JSON
   let input: unknown;
   try {
     input = await request.json();
@@ -71,24 +66,20 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json({ success: false, message: 'Bad request' }, 400);
   }
 
-  // 3. Валидация, ловушка для ботов, проверка скорости
   const result = validate(input);
   if (!result.ok) {
     log('rejected', { reason: result.reason, ip: clientAddress });
     return json({ success: false, message: result.message }, result.status);
   }
 
-  // 4. Лимит запросов
   if (!rateLimit(clientAddress)) {
     log('rejected', { reason: 'rate_limit', ip: clientAddress });
     return json({ success: false, message: 'Too many requests' }, 429);
   }
 
-  // 5. Письмо и HubSpot
   const mailSent = await sendMail(result.data);
   const hubspot = await createHubspotContact(result.data);
 
-  // 6. Лог (e-mail и IP хранятся только в логах хостинга)
   log('submission', {
     email: result.data.email,
     mail: mailSent ? 'ok' : 'mail_failed',

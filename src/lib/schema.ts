@@ -1,15 +1,11 @@
 import { SITE, PAGES } from './site';
 
-// Собирает JSON-LD (schema.org) для страницы: компания, сайт, страница,
-// хлебные крошки и, если передана команда, люди.
-// Это то, что поисковики и нейросети читают лучше всего.
 export function buildGraph(opts: {
   site: URL;
   path: string;
   title: string;
   description: string;
   team?: any[];
-  faq?: { q: string; a: string }[];
 }) {
   const origin = opts.site.origin;
   const abs = (p: string) => new URL(p, opts.site).href;
@@ -53,7 +49,6 @@ export function buildGraph(opts: {
 
   const graph: any[] = [organization, website, webpage];
 
-  // Хлебные крошки: Home > текущая страница (кроме главной)
   if (opts.path !== '/') {
     const current = Object.values(PAGES).find((p) => p.path === opts.path);
     graph.push({
@@ -65,7 +60,6 @@ export function buildGraph(opts: {
     });
   }
 
-  // Люди из коллекции team
   (opts.team ?? []).forEach((p) => {
     const linkedinPath = new URL(p.linkedin).pathname;
     graph.push({
@@ -76,29 +70,13 @@ export function buildGraph(opts: {
       image: abs(p.photo),
       email: p.email,
       worksFor: { '@id': orgId },
-      // alumniOf: последняя часть строки "MBA, Finance, Duke University"
       alumniOf: p.education.map((e: string) => ({
         '@type': 'CollegeOrUniversity',
         name: e.split(',').pop()!.trim(),
       })),
-      // общая ссылка linkedin.com без профиля не добавляем
       ...(linkedinPath.length > 1 ? { sameAs: [p.linkedin] } : {}),
     });
   });
-
-  // FAQ: вопросы и ответы, которые нейросети цитируют охотнее всего
-  if (opts.faq && opts.faq.length > 0) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${pageUrl}#faq`,
-      isPartOf: { '@id': webpage['@id'] },
-      mainEntity: opts.faq.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
-    });
-  }
 
   return { '@context': 'https://schema.org', '@graph': graph };
 }
